@@ -106,6 +106,16 @@ export const ResearchData: Research = {
   ),
   publicationItems: [
     {
+      title: "Derived Torelli for Kuznetsov components of cubic fourfolds",
+      colaborators: "Ruxuan Zhang",
+      arxivid: "2611.01716",
+      year: "2026",
+      preprintinfo: "",
+      printinfo: "",
+      volumepage: "",
+      url: "https://arxiv.org/abs/2611.01716",
+    },
+    {
       title: "Stable atomic vector bundles are 1-obstructed",
       colaborators: "",
       arxivid: "2610.20213",
