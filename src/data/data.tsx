@@ -46,7 +46,7 @@ export const aboutData: About = {
       I am an assistant professor in the School of Mathematical Sciences at Tongji University. Previously, I was a
       postdoctoral researcher at <a href="https://scms.fudan.edu.cn/">SCMS</a>, mentored by{' '}
       <a href="https://faculty.fudan.edu.cn/zhiyuanli/zh_CN/index.htm">Zhiyuan Li</a>. In 2023, I received my Ph.D. from
-      Peking University under the supervision of <a href="http://faculty.bicmr.pku.edu.cn/~qizheng/#">Qizheng Yin</a>.
+      Peking University under the supervision of <a href="https://faculty.bicmr.pku.edu.cn/~qizheng/">Qizheng Yin</a>.
     </p>
   ),
 };
@@ -57,7 +57,8 @@ export const aboutData: About = {
 export const ResearchData: Research = {
   description: (
     <>
-      My research interest is in algebraic geometry. Specifically, I'm mainly focused on the geometry of hyper-Kähler varieties, coherent sheaves, derived categories and moduli spaces. 
+      My research is in algebraic geometry, with a focus on hyper-Kähler varieties, coherent sheaves, derived
+      categories, and moduli spaces.
     </>
   ),
   publicationItems: [
@@ -118,8 +119,8 @@ export const ResearchData: Research = {
       year: "2022",
       preprintinfo: "",
       printinfo: "Math. Res. Lett.",
-      volumepage: "31 (2024), Number 4, 1061-1106.",
-      url: "https://link.intlpress.com/JDetail/1858549322974556161",
+      volumepage: "31 (2024), no. 4, 1061–1106.",
+      url: "https://arxiv.org/abs/2203.05442",
     },
   ]
 }
@@ -291,67 +292,67 @@ export const ResearchData: Research = {
 
 export const Talks: TimelineItem[] = [
   {
-    date: 'December, 2025',
+    date: 'December 2025',
     location: 'Algebraic Geometry Seminar, Shanghai Jiao Tong University',
     title: 'Lagrangian families of Bridgeland moduli spaces from Gushel–Mukai fourfolds',
     content: <p></p>,
   },
   {
-    date: 'June, 2025',
+    date: 'June 2025',
     location: 'Algebraic Geometry Seminar, SIMIS',
     title: 'Atomic sheaves on hyper-Kähler manifolds via Bridgeland moduli spaces',
     content: <p></p>,
   },
   {
-    date: 'December, 2024',
+    date: 'December 2024',
     location: 'Conference on Algebraic Geometry, Chongqing University of Technology',
     title: 'Atomic sheaves on hyper-Kähler manifolds via Bridgeland moduli spaces',
     content: <p></p>,
   },
   {
-    date: 'December, 2024',
+    date: 'December 2024',
     location: 'Algebraic Geometry Seminar, East China Normal University',
     title: 'Atomic sheaves on hyper-Kähler manifolds via Bridgeland moduli spaces',
     content: <p></p>,
   },
   {
-    date: 'November, 2024',
+    date: 'November 2024',
     location: 'Algebraic Geometry Seminar, ShanghaiTech University',
     title: 'Atomic sheaves on hyper-Kähler manifolds via Bridgeland moduli spaces',
     content: <p></p>,
   },
   {
-    date: 'January, 2024',
+    date: 'January 2024',
     location: 'Conference on Fano and hyper-Kähler varieties, University of Genova',
     title: 'Introduction to modular sheaves on hyper-Kähler varieties',
     content: <p></p>,
   },
   {
-    date: 'November, 2023',
+    date: 'November 2023',
     location: 'Autumn Algebraic Geometry Seminar, University of Science and Technology of China',
     title: 'Cubic fourfolds, hyper-Kähler varieties and atomic Lagrangians',
     content: <p></p>,
   },
   {
-    date: 'October, 2023',
+    date: 'October 2023',
     location: 'BIMSA-YMSC Algebraic Geometry Seminar, Tsinghua University',
-    title: 'Cubic fourfolds, hyper-Kähler varieties and atomic Lagrangians',
+    title: 'Cubic fourfolds, hyperkähler varieties and one-obstructed Lagrangians',
     content: <p></p>,
   },
   {
-    date: 'November, 2023',
-    location: 'Banff Hangzhou workshop on geometry of hyper-Kähler Varieties, Zhejiang University',
+    date: 'September 2023',
+    location: 'BIRS–IASM workshop on Geometry of HyperKahler Varieties, Zhejiang University',
     title: 'Fano fourfolds, hyper-Kähler varieties and Lagrangians',
     content: <p></p>,
   },
   {
-    date: 'May, 2023',
+    date: 'May 2023',
     location: 'Mini-workshop on geometry, Tsinghua University',
     title: 'Fano fourfolds, hyper-Kähler varieties and atomic Lagrangians',
     content: <p></p>,
   },
   {
-    date: 'July, 2022',
+    date: 'July 2022',
     location: '3rd National Algebraic Geometry Conference, Fudan University',
     title: 'Conics on Gushel–Mukai fourfolds, EPW sextics and Bridgeland moduli spaces',
     content: <p></p>,
@@ -417,8 +418,13 @@ export const contact: ContactSection = {
   items: [
     {
       type: ContactType.Email,
-      text: 'hfguo@tongji.edu.cn / hanfeiguo23@gmail.com',
+      text: 'hfguo@tongji.edu.cn',
       href: 'mailto:hfguo@tongji.edu.cn',
+    },
+    {
+      type: ContactType.Email,
+      text: 'hanfeiguo23@gmail.com',
+      href: 'mailto:hanfeiguo23@gmail.com',
     },
     {
       type: ContactType.Location,

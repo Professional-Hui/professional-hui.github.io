@@ -7,60 +7,53 @@ import Section from '../Layout/Section';
 
 const Research: FC = memo(() => {
   const {description, publicationItems} = ResearchData;
-  
+
   return (
     <Section className="bg-neutral-800" sectionId={SectionId.Research}>
-    
-      <div className="relative flex w-full flex  flex-col gap-y-2 pb-9">
-        <h2 className="text-3xl font-bold text-white flex items-center justify-center md:justify-start">Research</h2>
-        <div className="prose prose-lg text-gray-300 max-w-full font-bold sm:prose-lg">{description}</div>
+      <div className="flex flex-col gap-y-2 pb-9">
+        <h2 className="text-center text-3xl font-bold text-white md:text-left">Research</h2>
+        <p className="text-lg leading-relaxed text-neutral-200">{description}</p>
       </div>
 
-      <div className='flex-col divide-y-2 divide-neutral-300'>
-        <h2 className="text-2xl font-bold text-white flex items-center justify-center md:justify-start">Publication & Preprints</h2>
-        <div>
-          <ul className='list-disc col-span-1 flex flex-col gap-y-4 first:pt-2'>
-            {publicationItems.map(({title, colaborators, arxivid, year, preprintinfo, printinfo, volumepage, url}, idx) => {
-              
-              const arxivurl=`https://arxiv.org/abs/${arxivid}`
-              if (arxivid == "")
-                arxivid = year;
-                if (printinfo == "")
-                  return (
-                    <li key={idx}>
-                      {/* <p> */}
-                        <div className='prose text-lg text-gray-300 text-neutral-800 text-white max-w-full'>
-                        <a className='prose text-lg text-gray-300 text-neutral-800 text-white max-w-full' href={arxivurl}>{title}</a>.{preprintinfo} arXiv: <span className='italic text-neutral-800 text-white'>{arxivid}</span>.
-                        </div>
-                      {/* </p> */}
-                      {colaborators && (
-                        <>
-                          <span className='text-white prose prose-base'>with</span> <span className="flex-1 prose-base font-medium text-neutral-800 text-white italic sm:flex-none"> {colaborators}</span>
-                        </>
-                      )}
-                    </li>
-                  )
-                  else
-                    return (
-                      <li key={idx}>
-                        {/* <p> */}
-                          <div className='prose text-lg text-gray-300 text-neutral-800 text-white max-w-full'>
-                          <a className='prose text-lg text-gray-300 text-neutral-800 text-white max-w-full' href={url}>{title}</a>. <span className='font-bold italic text-neutral-800 text-white'>{printinfo}</span> 
-                          <span className='italic text-neutral-800 text-white'> {volumepage}</span>
-                          </div>
-                        {/* </p> */}
-                        {colaborators && (
-                          <>
-                            <span className='text-white prose prose-base'>with</span> <span className="flex-1 prose-base font-medium text-neutral-800 text-white italic sm:flex-none"> {colaborators}</span>
-                          </>
-                        )}
-                      </li>
-                    )
-              }
-            )}
-          </ul>
-        </div>
-      </div>
+      <h3 className="border-b border-neutral-500 pb-2 text-center text-2xl font-bold text-white md:text-left">
+        Publications &amp; Preprints
+      </h3>
+      <ul className="mt-4 list-disc space-y-4 pl-5 text-neutral-200">
+        {publicationItems.map(({title, colaborators, arxivid, year, preprintinfo, printinfo, volumepage, url}) => {
+          const href = url || (arxivid ? `https://arxiv.org/abs/${arxivid}` : undefined);
+          return (
+            <li key={title}>
+              <p className="text-lg leading-relaxed">
+                {href ? (
+                  <a
+                    className="text-white underline decoration-neutral-400 underline-offset-4 hover:decoration-white"
+                    href={href}>
+                    {title}
+                  </a>
+                ) : (
+                  title
+                )}
+                .{' '}
+                {printinfo ? (
+                  <>
+                    <cite className="font-semibold">{printinfo}</cite> {volumepage}
+                  </>
+                ) : (
+                  <>
+                    {preprintinfo && `${preprintinfo} `}
+                    {arxivid ? `arXiv: ${arxivid}.` : `${year}.`}
+                  </>
+                )}
+              </p>
+              {colaborators && (
+                <p className="text-base">
+                  with <span className="italic">{colaborators}</span>
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
 
       {/* <div className={classNames('grid grid-cols-1 gap-y-4', {'md:grid-cols-4': !!profileImageSrc})}>
         {!!profileImageSrc && (
@@ -87,5 +80,5 @@ const Research: FC = memo(() => {
   );
 });
 
-Research.displayName = 'About';
+Research.displayName = 'Research';
 export default Research;

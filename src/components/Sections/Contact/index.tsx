@@ -34,22 +34,20 @@ const Contact: FC = memo(() => {
         </div>
 
         <div className="order-1 flex flex-col gap-y-4 md:order-2">
-          <p className="prose leading-6 text-neutral-300 align-center">{description}</p>
+          {description && <p className="prose leading-6 text-neutral-300">{description}</p>}
           <dl className="flex flex-col space-y-4 text-base text-neutral-500 sm:space-y-2">
             {items.map(({type, text, href}) => {
               const {Icon, srLabel} = ContactValueMap[type];
               const ItemTag = href ? 'a' : 'div';
               return (
-                <div key={srLabel}>
+                <div key={href ?? type}>
                   <dt className="sr-only">{srLabel}</dt>
                   <dd className="flex items-center">
                     <ItemTag
-                      className={classNames(
-                        '-m-2 flex rounded-md p-2 text-neutral-300',
-                        {'hover:text-white focus:outline-none focus:ring-2 focus:ring-orange-500': href},
-                      )}
-                      href={href}
-                      target={href ? '_blank' : undefined}>
+                      className={classNames('-m-2 flex items-start rounded-md p-2 text-neutral-300', {
+                        'underline decoration-neutral-400 underline-offset-4 hover:text-white focus-visible:ring-2 focus-visible:ring-orange-500': href,
+                      })}
+                      href={href}>
                       <Icon aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-neutral-100 sm:h-5 sm:w-5" />
                       <span className="ml-3 text-sm sm:text-base">{text}</span>
                     </ItemTag>

@@ -1,7 +1,6 @@
 import {Dialog, Transition} from '@headlessui/react';
 import {Bars3BottomRightIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
-import Link from 'next/link';
 import {FC, Fragment, memo, useCallback, useMemo, useState} from 'react';
 
 import {SectionId} from '../../data/data';
@@ -127,14 +126,14 @@ const NavItem: FC<{
   onClick?: () => void;
 }> = memo(({section, current, inactiveClass, activeClass, onClick}) => {
   return (
-    <Link
+    <a
       aria-current={current ? 'location' : undefined}
       className={classNames(current ? activeClass : inactiveClass)}
-      href={`/#${section}`}
+      href={`#${section}`}
       key={section}
       onClick={onClick}>
       {section}
-    </Link>
+    </a>
   );
 });
 
