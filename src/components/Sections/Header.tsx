@@ -32,7 +32,7 @@ const Header: FC = memo(() => {
 const DesktopNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}> = memo(
   ({navSections, currentSection}) => {
     const baseClass =
-      '-m-1.5 rounded-md p-1.5 text-sm font-medium first-letter:uppercase transition-colors hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700';
+      '-m-1.5 rounded-md p-1.5 text-base/5 font-medium first-letter:uppercase transition-colors hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700';
     const activeClass = classNames(baseClass, 'text-sky-800 underline decoration-2 underline-offset-8');
     const inactiveClass = classNames(baseClass, 'text-slate-600');
     return (
