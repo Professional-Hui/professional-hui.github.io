@@ -29,7 +29,7 @@ const Introduction: FC = memo(() => {
 
       <div className="mx-auto grid max-w-screen-lg gap-y-7 px-6 pb-16 pt-20 sm:px-10 sm:pt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)] md:gap-x-12 md:gap-y-0 md:pb-24 md:pt-36 lg:gap-x-20 lg:pt-40">
         <h1
-          className={`${latinNameFont.className} whitespace-nowrap text-[min(8.25vw,2.75rem)] font-bold leading-none md:col-start-2 md:row-start-1 md:self-end md:text-[clamp(2.5rem,4.4vw,3.5rem)]`}>
+          className={`${latinNameFont.className} whitespace-nowrap text-center text-[min(8.25vw,2.75rem)] font-bold leading-none md:col-start-2 md:row-start-1 md:self-end md:text-left md:text-[clamp(2.5rem,4.4vw,3.5rem)]`}>
           <span lang="en">{name}</span>
           <span aria-hidden="true" className="mx-[0.12em]">
             |
