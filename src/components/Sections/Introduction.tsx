@@ -1,8 +1,16 @@
+import localFont from 'next/font/local';
 import Image from 'next/image';
 import {FC, memo} from 'react';
 
 import {aboutData, SectionId} from '../../data/data';
 import Section from '../Layout/Section';
+
+const nameFont = localFont({
+  src: '../../fonts/noto-sans-sc-name.woff2',
+  weight: '500',
+  adjustFontFallback: false,
+  fallback: ['"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+});
 
 const Introduction: FC = memo(() => {
   const {name, chineseName, profileImageSrc, profileImageCaption, description} = aboutData;
@@ -10,14 +18,13 @@ const Introduction: FC = memo(() => {
   return (
     <Section className="bg-slate-50" noPadding sectionId={SectionId.About}>
       <div className="mx-auto grid max-w-screen-lg gap-y-7 px-6 pb-16 pt-20 sm:px-10 sm:pt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)] md:gap-x-12 md:gap-y-0 md:pb-24 md:pt-36 lg:gap-x-20 lg:pt-40">
-        <h1 className="whitespace-nowrap font-serif text-[min(9vw,3rem)] leading-none tracking-tight text-slate-950 md:col-start-2 md:row-start-1 md:self-end md:text-[clamp(2.75rem,5vw,4.25rem)]">
-          {name}
-          <span aria-hidden="true" className="mx-[0.18em] font-sans text-[0.64em] tracking-normal text-slate-400">
+        <h1
+          className={`${nameFont.className} whitespace-nowrap text-[min(8.25vw,2.75rem)] font-medium leading-none text-slate-950 md:col-start-2 md:row-start-1 md:self-end md:text-[clamp(2.5rem,4.4vw,3.5rem)]`}>
+          <span lang="en">{name}</span>
+          <span aria-hidden="true" className="mx-[0.12em] text-slate-400">
             |
           </span>
-          <span className="font-sans text-[0.68em] font-medium tracking-normal text-slate-700" lang="zh-Hans">
-            {chineseName}
-          </span>
+          <span lang="zh-Hans">{chineseName}</span>
         </h1>
 
         <figure className="mx-auto w-full max-w-[13rem] md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-none">
