@@ -1,10 +1,9 @@
 
 import profilepic from '../images/DSCF5778.webp';
-import heroImage from '../images/background.jpg';
 import {
+  About,
   ContactSection,
   ContactType,
-  Hero,
   HomepageMeta,
   Research,
   TimelineItem,
@@ -22,7 +21,7 @@ export const homePageMeta: HomepageMeta = {
  * Section definition
  */
 export const SectionId = {
-  Hero: 'About',
+  About: 'About',
   Research: 'research',
   Contact: 'contact',
   Portfolio: 'portfolio',
@@ -35,67 +34,22 @@ export const SectionId = {
 export type SectionId = (typeof SectionId)[keyof typeof SectionId];
 
 /**
- * Hero section
- */
-export const heroData: Hero = {
-  imageSrc: heroImage,
-  name: `Hanfei Guo | 郭函菲`,
-  actions: [
-    // {
-    //   href: '/assets/resume.pdf',
-    //   text: 'Resume',
-    //   primary: true,
-    //   Icon: ArrowDownTrayIcon,
-    // },
-    // {
-    //   href: `#${SectionId.Contact}`,
-    //   text: 'Contact',
-    //   primary: false,
-    // },
-  ],
-  aboutme: {
-    profileImageSrc: profilepic,
-    profileImageCaption: '@Queenstown',
-    description: (
-      <p className="[&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:decoration-slate-400 [&_a]:underline-offset-4 [&_a:hover]:decoration-white">
-        I am an assistant professor in the School of Mathematical Sciences at Tongji University. Previously, I was a
-        postdoctoral researcher at <a href="https://scms.fudan.edu.cn/">SCMS</a>, mentored by{' '}
-        <a href="https://faculty.fudan.edu.cn/zhiyuanli/zh_CN/index.htm">Zhiyuan Li</a>. In 2023, I received my Ph.D. from
-        Peking University under the supervision of <a href="http://faculty.bicmr.pku.edu.cn/~qizheng/#">Qizheng Yin</a>.
-      </p>
-    ),
-    aboutItems: [
-      // {label: 'Location', text: 'Victoria, BC', Icon: MapIcon},
-      // {label: 'Age', text: '29', Icon: CalendarIcon},
-      // {label: 'Nationality', text: 'Canadian / Irish', Icon: FlagIcon},
-      // {label: 'Interests', text: 'Motorcycles, Muay Thai, Banjos', Icon: SparklesIcon},
-      // {label: 'Study', text: 'University of Victoria', Icon: AcademicCapIcon},
-      // {label: 'Employment', text: 'Instant Domains, inc.', Icon: BuildingOffice2Icon},
-    ],
-  }
-};
-
-/**
  * About section
  */
-// export const aboutData: About = {
-//   profileImageSrc: profilepic,
-//   description: (
-//   <>
-//   Use this bio section as your way of describing yourself and saying what you do, what technologies you like
-//   to use or feel most comfortable with, describing your personality, or whatever else you feel like throwing
-//   in.
-//   </>
-//   ),
-//   aboutItems: [
-//     {label: 'Location', text: 'Victoria, BC', Icon: MapIcon},
-//     {label: 'Age', text: '29', Icon: CalendarIcon},
-//     {label: 'Nationality', text: 'Canadian / Irish', Icon: FlagIcon},
-//     {label: 'Interests', text: 'Motorcycles, Muay Thai, Banjos', Icon: SparklesIcon},
-//     {label: 'Study', text: 'University of Victoria', Icon: AcademicCapIcon},
-//     {label: 'Employment', text: 'Instant Domains, inc.', Icon: BuildingOffice2Icon},
-//   ],
-// };
+export const aboutData: About = {
+  name: 'Hanfei Guo',
+  chineseName: '郭函菲',
+  profileImageSrc: profilepic,
+  profileImageCaption: '@Queenstown',
+  description: (
+    <p className="[&_a]:font-semibold [&_a]:text-sky-800 [&_a]:underline [&_a]:decoration-sky-400 [&_a]:underline-offset-4 [&_a:hover]:decoration-sky-800">
+      I am an assistant professor in the School of Mathematical Sciences at Tongji University. Previously, I was a
+      postdoctoral researcher at <a href="https://scms.fudan.edu.cn/">SCMS</a>, mentored by{' '}
+      <a href="https://faculty.fudan.edu.cn/zhiyuanli/zh_CN/index.htm">Zhiyuan Li</a>. In 2023, I received my Ph.D. from
+      Peking University under the supervision of <a href="http://faculty.bicmr.pku.edu.cn/~qizheng/#">Qizheng Yin</a>.
+    </p>
+  ),
+};
 
 /**
  * Research section

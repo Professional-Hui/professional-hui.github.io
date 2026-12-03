@@ -18,30 +18,14 @@ export interface HomepageMeta {
 }
 
 /**
- * Hero section
- */
-export interface Hero {
-  imageSrc: string;
-  name: string;
-  actions: HeroActionItem[];
-  aboutme: About;
-}
-
-interface HeroActionItem {
-  href: string;
-  text: string;
-  primary?: boolean;
-  Icon?: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
-}
-
-/**
  * About section
  */
 export interface About {
-  profileImageSrc?: string;
-  profileImageCaption?: string;
+  name: string;
+  chineseName: string;
+  profileImageSrc: string;
+  profileImageCaption: string;
   description: JSX.Element;
-  aboutItems: AboutItem[];
 }
 
 export interface Research {
@@ -60,12 +44,6 @@ export interface PublicationItem{
   url: string;
 }
 
-
-export interface AboutItem {
-  label: string;
-  text: string;
-  Icon?: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
-}
 
 /**
  * Stat section

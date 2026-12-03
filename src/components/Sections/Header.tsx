@@ -12,7 +12,7 @@ export const headerID = 'headerNav';
 const Header: FC = memo(() => {
   const [currentSection, setCurrentSection] = useState<SectionId | null>(null);
   const navSections = useMemo(
-    () => [SectionId.Hero, SectionId.Research, SectionId.Resume, SectionId.Contact],
+    () => [SectionId.About, SectionId.Research, SectionId.Resume, SectionId.Contact],
     [],
   );
 
@@ -33,12 +33,14 @@ const Header: FC = memo(() => {
 const DesktopNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}> = memo(
   ({navSections, currentSection}) => {
     const baseClass =
-      '-m-1.5 p-1.5 rounded-md font-bold first-letter:uppercase hover:transition-colors hover:duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:hover:text-orange-500 text-neutral-100';
-    const activeClass = classNames(baseClass, 'text-orange-500');
-    const inactiveClass = classNames(baseClass, 'text-neutral-100');
+      '-m-1.5 rounded-md p-1.5 text-sm font-medium first-letter:uppercase transition-colors hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700';
+    const activeClass = classNames(baseClass, 'text-sky-800 underline decoration-2 underline-offset-8');
+    const inactiveClass = classNames(baseClass, 'text-slate-600');
     return (
-      <header className="fixed top-0 z-50 hidden w-full bg-neutral-900/50 p-4 backdrop-blur sm:block" id={headerID}>
-        <nav className="flex justify-center gap-x-8">
+      <header
+        className="fixed top-0 z-50 hidden w-full border-b border-slate-200 bg-white/95 py-5 backdrop-blur sm:block"
+        id={headerID}>
+        <nav aria-label="Main navigation" className="flex justify-center gap-x-8">
           {navSections.map(section => (
             <NavItem
               activeClass={activeClass}
@@ -63,20 +65,20 @@ const MobileNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}
     }, [isOpen]);
 
     const baseClass =
-      'p-2 rounded-md first-letter:uppercase transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500';
-    const activeClass = classNames(baseClass, 'bg-neutral-900 text-white font-bold');
-    const inactiveClass = classNames(baseClass, 'text-neutral-200 font-medium');
+      'rounded-md px-4 py-3 font-medium first-letter:uppercase transition-colors hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700';
+    const activeClass = classNames(baseClass, 'bg-sky-50 text-sky-800');
+    const inactiveClass = classNames(baseClass, 'text-slate-700');
     return (
       <>
         <button
-          aria-label="Menu Button"
-          className="fixed right-2 top-2 z-40 rounded-md bg-orange-500 p-2 ring-offset-gray-800/60 hover:bg-orange-400 focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 sm:hidden"
+          aria-expanded={isOpen}
+          aria-label="Open navigation menu"
+          className="fixed right-4 top-4 z-40 rounded-md border border-slate-200 bg-white p-2 text-slate-700 shadow-sm hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2 sm:hidden"
           onClick={toggleOpen}>
-          <Bars3BottomRightIcon className="h-8 w-8 text-white" />
-          <span className="sr-only">Open sidebar</span>
+          <Bars3BottomRightIcon aria-hidden="true" className="h-6 w-6" />
         </button>
         <Transition.Root as={Fragment} show={isOpen}>
-          <Dialog as="div" className="fixed inset-0 z-40 flex sm:hidden" onClose={toggleOpen}>
+          <Dialog aria-label="Main navigation" as="div" className="fixed inset-0 z-40 flex sm:hidden" onClose={toggleOpen}>
             <Transition.Child
               as={Fragment}
               enter="transition-opacity ease-linear duration-300"
@@ -85,7 +87,7 @@ const MobileNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}
               leave="transition-opacity ease-linear duration-300"
               leaveFrom="opacity-100"
               leaveTo="opacity-0">
-              <Dialog.Overlay className="fixed inset-0 bg-stone-900 bg-opacity-75" />
+              <Dialog.Overlay className="fixed inset-0 bg-slate-900/50" />
             </Transition.Child>
             <Transition.Child
               as={Fragment}
@@ -95,8 +97,8 @@ const MobileNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}
               leave="transition ease-in-out duration-300 transform"
               leaveFrom="translate-x-0"
               leaveTo="-translate-x-full">
-              <div className="relative w-4/5 bg-stone-800">
-                <nav className="mt-5 flex flex-col gap-y-2 px-2">
+              <div className="relative w-4/5 bg-white">
+                <nav className="mt-5 flex flex-col gap-y-2 px-4">
                   {navSections.map(section => (
                     <NavItem
                       activeClass={activeClass}
@@ -126,6 +128,7 @@ const NavItem: FC<{
 }> = memo(({section, current, inactiveClass, activeClass, onClick}) => {
   return (
     <Link
+      aria-current={current ? 'location' : undefined}
       className={classNames(current ? activeClass : inactiveClass)}
       href={`/#${section}`}
       key={section}
