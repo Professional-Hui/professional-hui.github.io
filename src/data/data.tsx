@@ -292,6 +292,12 @@ export const ResearchData: Research = {
 
 export const Talks: TimelineItem[] = [
   {
+    date: 'November 2026',
+    location: 'Algebraic Geometry Seminar, IGP, University of Science and Technology of China',
+    title: 'Derived Torelli for Kuznetsov Components of Cubic Fourfolds',
+    content: <p></p>,
+  },
+  {
     date: 'December 2025',
     location: 'Algebraic Geometry Seminar, Shanghai Jiao Tong University',
     title: 'Lagrangian families of Bridgeland moduli spaces from Gushel–Mukai fourfolds',
