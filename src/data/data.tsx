@@ -42,7 +42,7 @@ export const aboutData: About = {
   profileImageSrc: profilepic,
   profileImageCaption: '@Queenstown',
   description: (
-    <p className="[&_a]:font-semibold [&_a]:text-sky-800 [&_a]:underline [&_a]:decoration-sky-400 [&_a]:underline-offset-4 [&_a:hover]:decoration-sky-800">
+    <p className="[&_a]:font-semibold [&_a]:underline [&_a]:decoration-white/60 [&_a]:underline-offset-4 [&_a:hover]:decoration-white">
       I am an assistant professor in the School of Mathematical Sciences at Tongji University. Previously, I was a
       postdoctoral researcher at <a href="https://scms.fudan.edu.cn/">SCMS</a>, mentored by{' '}
       <a href="https://faculty.fudan.edu.cn/zhiyuanli/zh_CN/index.htm">Zhiyuan Li</a>. In 2023, I received my Ph.D. from
