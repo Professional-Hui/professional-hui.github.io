@@ -1,5 +1,5 @@
 
-import profilepic from '../images/Avatar.jpg';
+import profilepic from '../images/DSCF5778.webp';
 import heroImage from '../images/background.jpg';
 import {
   ContactSection,
@@ -55,12 +55,14 @@ export const heroData: Hero = {
   ],
   aboutme: {
     profileImageSrc: profilepic,
+    profileImageCaption: '@Queenstown',
     description: (
-      <>
-        <div className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-          I am an assistant professor in the School of Mathematical Sciences at Tongji University. Previously, I was a postdoctoral researcher at <a className='text-white' href="https://scms.fudan.edu.cn">SCMS</a>, mentored by <a className='text-white' href="https://faculty.fudan.edu.cn/zhiyuanli/zh_CN/index.htm"><strong className="text-stone-100">Zhiyuan Li</strong></a>. In 2023, I received my Ph.D. from Peking University under the supervision of <a className='text-white' href="http://faculty.bicmr.pku.edu.cn/~qizheng/#"><strong className="text-stone-100">Qizheng Yin</strong></a>.
-        </div>
-      </>
+      <p className="[&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:decoration-slate-400 [&_a]:underline-offset-4 [&_a:hover]:decoration-white">
+        I am an assistant professor in the School of Mathematical Sciences at Tongji University. Previously, I was a
+        postdoctoral researcher at <a href="https://scms.fudan.edu.cn/">SCMS</a>, mentored by{' '}
+        <a href="https://faculty.fudan.edu.cn/zhiyuanli/zh_CN/index.htm">Zhiyuan Li</a>. In 2023, I received my Ph.D. from
+        Peking University under the supervision of <a href="http://faculty.bicmr.pku.edu.cn/~qizheng/#">Qizheng Yin</a>.
+      </p>
     ),
     aboutItems: [
       // {label: 'Location', text: 'Victoria, BC', Icon: MapIcon},

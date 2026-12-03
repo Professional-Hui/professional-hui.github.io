@@ -39,6 +39,7 @@ interface HeroActionItem {
  */
 export interface About {
   profileImageSrc?: string;
+  profileImageCaption?: string;
   description: JSX.Element;
   aboutItems: AboutItem[];
 }

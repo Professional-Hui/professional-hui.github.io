@@ -11,39 +11,46 @@ const Hero: FC = memo(() => {
 
   return (
     <Section noPadding sectionId={SectionId.Hero}>
-      <div className="relative flex h-screen w-full items-center justify-center">
+      <div className="relative flex min-h-[100svh] w-full items-center justify-center px-4 py-20">
         <Image
           alt={`${name}-image`}
-          className="absolute z-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
           placeholder="blur"
           priority
           src={imageSrc}
         />
-        <div className="z-10  max-w-screen-lg px-4 lg:px-0">
-          <div className="flex flex-col items-center gap-y-6 rounded-xl bg-gray-800/40 p-6 text-center shadow-lg backdrop-blur-sm">
-            <h1 className="text-2xl font-bold text-white md:text-4xl lg:text-7xl">{name}</h1>
-            {/* {description} */}
+        <div className="relative z-10 w-full max-w-4xl rounded-2xl bg-slate-900/70 px-6 py-7 shadow-xl ring-1 ring-inset ring-white/10 backdrop-blur-sm sm:p-10 lg:px-12">
+          <h1 className="text-center text-2xl font-bold text-white sm:text-4xl lg:text-6xl">{name}</h1>
 
-            <div className={classNames('grid grid-cols-1 gap-y-4', {'md:grid-cols-4': !!aboutme.profileImageSrc})}>
-              {!!aboutme.profileImageSrc && (
-                <div className="col-span-1 flex justify-center md:justify-center">
-                  <div className="relative h-24 w-24 overflow-hidden rounded-xl md:h-32 md:w-32">
-                    <Image alt="about-me-image" className="h-full w-full object-cover" src={aboutme.profileImageSrc} />
-                  </div>
-                </div>
-              )}
-              <div className={classNames('col-span-1 flex flex-col gap-y-6 md:text-left', {'md:col-span-3': !!aboutme.profileImageSrc})}>
-                <div className="flex flex-col gap-y-2">
-                  <h2 className="text-2xl font-bold text-white">About me</h2>
-                  <div className="prose prose-sm text-gray-300 sm:prose-base">{aboutme.description}</div>
-                </div>
+          <div
+            className={classNames('mt-6 grid items-center gap-6 md:mt-8 md:gap-8 lg:gap-12', {
+              'md:grid-cols-[12rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)]': !!aboutme.profileImageSrc,
+            })}>
+            {aboutme.profileImageSrc && (
+              <figure className="mx-auto w-full max-w-[10rem] md:max-w-none">
+                <Image
+                  alt="Hanfei Guo looking toward the mountains in Queenstown"
+                  className="h-auto w-full rounded-lg ring-1 ring-white/20"
+                  src={aboutme.profileImageSrc}
+                  unoptimized
+                />
+                {aboutme.profileImageCaption && (
+                  <figcaption className="mt-2 text-center text-xs tracking-wide text-slate-200">
+                    {aboutme.profileImageCaption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+            <div>
+              <h2 className="text-2xl font-bold text-white md:text-3xl">About me</h2>
+              <div className="mt-3 leading-relaxed text-slate-100 md:text-lg md:leading-relaxed">
+                {aboutme.description}
               </div>
             </div>
-            {/* {aboutme.description} */}
-            {/* <div className="flex gap-x-4 text-neutral-100">
-              <Socials />
-            </div> */}
-            <div className="flex w-full justify-center gap-x-4">
+          </div>
+
+          {actions.length > 0 && (
+            <div className="mt-6 flex w-full justify-center gap-x-4">
               {actions.map(({href, text, primary, Icon}) => (
                 <a
                   className={classNames(
@@ -57,7 +64,7 @@ const Hero: FC = memo(() => {
                 </a>
               ))}
             </div>
-          </div>
+          )}
         </div>
         <div className="absolute inset-x-0 bottom-6 flex justify-center">
           <a
